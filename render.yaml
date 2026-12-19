@@ -1,0 +1,27 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: truthpulse-video-api
+    runtime: docker
+    plan: free
+    # Same area as Neon's us-east-2. Pick the region closest to your database.
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    # "/" does not touch the database, so health checks never keep Neon awake.
+    healthCheckPath: /
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: EXTRACTION_MODE
+        value: cloud_light
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: WORKER_API_KEY
+        generateValue: true
+      # Asked for once in the Render dashboard, never stored in this file:
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

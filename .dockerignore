@@ -1,0 +1,8 @@
+# Ignore everything except what the backend image needs.
+*
+!requirements.txt
+!alembic.ini
+!alembic
+!backend
+**/__pycache__
+**/*.pyc

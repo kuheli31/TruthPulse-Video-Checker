@@ -1,0 +1,9 @@
+# Google Colab T4 only. Never install these on the laptop or the Render backend.
+# Colab already provides torch with CUDA.
+transnetv2-pytorch>=1.0.5,<2
+faster-whisper>=1.2,<2
+paddleocr>=3.3,<4
+# The CPU build avoids a CUDA conflict with torch; only a few frames per video need OCR.
+paddlepaddle>=3.2,<4
+yt-dlp>=2026.1
+requests>=2.32

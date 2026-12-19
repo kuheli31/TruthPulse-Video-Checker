@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* A phone held sideways is wide but too short for a sticky video column. */
+@custom-variant short (@media (max-height: 480px));
+@custom-variant tall (@media (min-height: 640px));
+
+:root {
+  --bg: #f2f4f9;
+  --surface: #ffffff;
+  --raised: #e9edf6;
+  --line: #d0d8e8;
+  --ink: #0d1630;
+  --muted: #51607f;
+  --focus: #0369a1;
+  --false: #c81e34;
+  --outdated: #9a5b00;
+  --current: #047857;
+  --historical: #0369a1;
+  --unverified: #55637c;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0a1020;
+  --surface: #111a30;
+  --raised: #1a2542;
+  --line: #2a3960;
+  --ink: #eef2fb;
+  --muted: #a3b1cf;
+  --focus: #7dd3fc;
+  --false: #ff6b7c;
+  --outdated: #fbbf24;
+  --current: #34d399;
+  --historical: #56c4f9;
+  --unverified: #a3b1c6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Figtree Variable', 'Noto Sans', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: #e0243a;
+  --color-false: var(--false);
+  --color-outdated: var(--outdated);
+  --color-current-v: var(--current);
+  --color-historical: var(--historical);
+  --color-unverified: var(--unverified);
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide: slide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes slide {
+  from { opacity: 0; transform: translateX(var(--slide-from, 24px)); }
+}
+@keyframes sweep {
+  0%, 100% { transform: translateY(-10dvh); }
+  50% { transform: translateY(95dvh); }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+/* Starts and ends visible at rest, so reduced motion shows a complete still picture. */
+@keyframes drift {
+  0%, 100% { opacity: 1; transform: none; }
+  40% { opacity: 1; transform: translateY(-28px); }
+  50% { opacity: 0; transform: translateY(-40px); }
+  60% { opacity: 0; transform: translateY(24px); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(224 36 58 / 0.55); }
+  50% { box-shadow: 0 0 0 14px rgb(224 36 58 / 0); }
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  button:not(:disabled), [role='button'], summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* iOS zooms the page when a focused field has text smaller than 16px. */
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 pointer-coarse:min-h-11 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ink text-bg enabled:hover:-translate-y-px enabled:hover:opacity-90;
+  }
+  .btn-quiet {
+    @apply border border-line bg-surface text-ink enabled:hover:bg-raised;
+  }
+  .icon-btn {
+    @apply inline-flex size-10 shrink-0 pointer-coarse:size-11 items-center justify-center rounded-lg text-muted transition hover:bg-raised hover:text-ink;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-line bg-bg px-3 text-sm text-ink placeholder:text-muted;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-raised;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes grow {
+  from { transform: scaleX(0); }
+}
